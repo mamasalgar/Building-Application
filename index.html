@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Built Smart</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px 15px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.72),
+        rgba(0,0,0,0.72)
+    ),
+    url("https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.container{
+    width:90%;
+    max-width:750px;
+    padding:35px 28px;
+    border-radius:25px;
+    background:rgba(25,25,25,0.92);
+    border:1px solid rgba(255,255,255,0.12);
+    box-shadow:0 15px 50px rgba(0,0,0,0.6);
+    color:white;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.logo{
+    text-align:center;
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.logo span{
+    color:#ffb000;
+}
+
+.subtitle{
+    text-align:center;
+    color:#bbbbbb;
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:bold;
+    color:#eeeeee;
+}
+
+input,
+select{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    font-size:15px;
+    background:#f5f5f5;
+    color:#222;
+}
+
+input:focus,
+select:focus{
+    box-shadow:0 0 0 3px rgba(255,176,0,0.4);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.full-width{
+    grid-column:span 2;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+.next-btn{
+    background:#ffb000;
+    color:#111;
+}
+
+.next-btn:hover{
+    background:white;
+    transform:translateY(-2px);
+}
+
+.back-btn{
+    background:rgba(255,255,255,0.10);
+    color:white;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.back-btn:hover{
+    background:white;
+    color:black;
+}
+
+.calculate-btn{
+    background:linear-gradient(135deg,#ffb000,#ff8500);
+    color:#111;
+}
+
+.calculate-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(255,176,0,0.3);
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.footer-text{
+    text-align:center;
+    margin-top:22px;
+    font-size:12px;
+    color:#999;
+}
+
+/* PHOTO */
+
+.photo-preview{
+    display:none;
+    width:100%;
+    max-height:250px;
+    object-fit:cover;
+    margin-top:12px;
+    border-radius:12px;
+    border:2px solid #ffb000;
+}
+
+/* PASSPORT */
+
+.passport-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.passport-icon{
+    width:70px;
+    height:70px;
+    margin:0 auto 15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    border-radius:50%;
+    background:#ffb000;
+    box-shadow:0 8px 25px rgba(255,176,0,0.35);
+}
+
+.passport-header h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.passport-header p{
+    color:#bbbbbb;
+    font-size:14px;
+}
+
+.health-card{
+    text-align:center;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:25px;
+    background:linear-gradient(135deg,#ffb000,#ff8500);
+    color:#111;
+}
+
+.health-title{
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.health-score{
+    font-size:60px;
+    font-weight:bold;
+}
+
+.health-score small{
+    font-size:20px;
+}
+
+.status-badge{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 20px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.45);
+    font-size:13px;
+    font-weight:bold;
+}
+
+.passport-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.info-card{
+    padding:15px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+.info-card span{
+    display:block;
+    color:#aaaaaa;
+    font-size:12px;
+    margin-bottom:6px;
+}
+
+.info-card strong{
+    color:white;
+    font-size:15px;
+    word-break:break-word;
+}
+
+.passport-photo-box{
+    padding:18px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    text-align:center;
+}
+
+.passport-photo-box h3{
+    margin-bottom:15px;
+}
+
+.summary-photo{
+    display:none;
+    width:100%;
+    max-height:300px;
+    object-fit:cover;
+    border-radius:12px;
+    border:2px solid #ffb000;
+}
+
+/* CALCULATOR */
+
+.calculator-header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.calculator-icon{
+    width:75px;
+    height:75px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:38px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#ffb000,#ff8500);
+    margin-bottom:15px;
+    box-shadow:0 10px 30px rgba(255,176,0,0.25);
+}
+
+.calculator-header h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.calculator-header p{
+    color:#aaaaaa;
+    font-size:14px;
+}
+
+.material-section,
+.rate-section{
+    margin-bottom:25px;
+    padding:20px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.10);
+}
+
+.material-section h3,
+.rate-section h3{
+    color:#ffb000;
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+/* RESULT */
+
+.result-box{
+    display:none;
+    margin-top:30px;
+    padding:25px;
+    border-radius:20px;
+    background:linear-gradient(
+        135deg,
+        rgba(255,176,0,0.18),
+        rgba(255,140,0,0.08)
+    );
+    border:1px solid rgba(255,176,0,0.4);
+}
+
+.result-box h2{
+    text-align:center;
+    color:#ffb000;
+    margin-bottom:20px;
+}
+
+.result-grid,
+.cost-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.result-card,
+.cost-card{
+    padding:18px;
+    text-align:center;
+    border-radius:15px;
+    background:rgba(0,0,0,0.25);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.result-card .icon{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.result-card p,
+.cost-card p{
+    color:#aaaaaa;
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.result-card strong,
+.cost-card strong{
+    font-size:20px;
+    color:white;
+}
+
+.cost-title{
+    margin-top:30px;
+    margin-bottom:18px;
+    text-align:center;
+    color:#ffb000;
+    font-size:22px;
+}
+
+.total-cost-card{
+    margin-top:25px;
+    padding:25px;
+    text-align:center;
+    border-radius:18px;
+    background:linear-gradient(135deg,#ffb000,#ff8500);
+    color:#111;
+    box-shadow:0 10px 30px rgba(255,176,0,0.25);
+}
+
+.total-cost-card p{
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.total-cost-card strong{
+    font-size:38px;
+}
+
+.note{
+    margin-top:18px;
+    color:#aaaaaa;
+    font-size:12px;
+    text-align:center;
+    line-height:1.6;
+}
+
+@media(max-width:600px){
+
+    .container{
+        width:95%;
+        padding:25px 18px;
+    }
+
+    .form-grid,
+    .passport-info,
+    .result-grid,
+    .cost-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full-width{
+        grid-column:span 1;
+    }
+
+    .button-group{
+        flex-direction:column;
+    }
+
+    .logo{
+        font-size:34px;
+    }
+
+    .calculator-header h1,
+    .passport-header h1{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+    <div class="logo">
+        Built<span>Smart</span>
+    </div>
+
+    <p class="subtitle">
+        Smart Building Health & Monitoring System
+    </p>
+
+    <div class="input-group">
+        <label>Building ID</label>
+        <input type="text" id="buildingID"
+        placeholder="Enter Building ID">
+    </div>
+
+    <div class="input-group">
+        <label>Location</label>
+        <input type="text" id="location"
+        placeholder="Enter Building Location">
+    </div>
+
+    <button class="next-btn" onclick="nextPage()">
+        Next →
+    </button>
+
+    <p class="footer-text">
+        Built Smart © 2026
+    </p>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+    <div class="logo">
+        Built<span>Smart</span>
+    </div>
+
+    <p class="subtitle">
+        Enter Building Project Details
+    </p>
+
+    <div class="form-grid">
+
+        <div class="input-group full-width">
+            <label>🏗️ Project / Building Name</label>
+            <input type="text" id="buildingName"
+            placeholder="Enter Building Name">
+        </div>
+
+        <div class="input-group full-width">
+            <label>📍 Location</label>
+            <input type="text" id="detailLocation"
+            placeholder="Enter Location">
+        </div>
+
+        <div class="input-group">
+            <label>🏢 Building Type</label>
+
+            <select id="buildingType">
+                <option value="">Select Type</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Industrial</option>
+                <option>Hospital</option>
+                <option>School / College</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>🏬 Number of Floors</label>
+            <input type="number" id="floors"
+            placeholder="Example: 4">
+        </div>
+
+        <div class="input-group">
+            <label>📐 Plot Area (sq.ft)</label>
+            <input type="number" id="plotArea"
+            placeholder="Enter Plot Area">
+        </div>
+
+        <div class="input-group">
+            <label>🏗️ Built-up Area (sq.ft)</label>
+            <input type="number" id="builtArea"
+            placeholder="Enter Built-up Area">
+        </div>
+
+    </div>
+
+    <div class="button-group">
+
+        <button class="back-btn" onclick="showPage(1)">
+            ← Back
+        </button>
+
+        <button class="next-btn" onclick="saveDetails()">
+            Continue →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+    <div class="logo">
+        Built<span>Smart</span>
+    </div>
+
+    <p class="subtitle">
+        Building Inspection Details
+    </p>
+
+    <div class="form-grid">
+
+        <div class="input-group">
+            <label>🏗️ Construction Year</label>
+            <input type="number" id="constructionYear"
+            placeholder="Example: 2020">
+        </div>
+
+        <div class="input-group">
+            <label>📅 Building Age</label>
+            <input type="number" id="buildingAge"
+            placeholder="Example: 6">
+        </div>
+
+        <div class="input-group full-width">
+            <label>🔍 Last Inspection Date</label>
+            <input type="date" id="inspectionDate">
+        </div>
+
+        <div class="input-group full-width">
+            <label>🏢 Structural Condition</label>
+
+            <select id="structuralCondition">
+                <option value="">Select Condition</option>
+                <option>Excellent</option>
+                <option>Good</option>
+                <option>Moderate</option>
+                <option>Poor</option>
+                <option>Critical</option>
+            </select>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                📷 Upload Building / Crack Photo
+            </label>
+
+            <input
+            type="file"
+            id="buildingPhoto"
+            accept="image/*"
+            onchange="previewPhoto(event)">
+
+            <img id="photoPreview"
+            class="photo-preview">
+
+        </div>
+
+    </div>
+
+    <div class="button-group">
+
+        <button class="back-btn" onclick="showPage(2)">
+            ← Back
+        </button>
+
+        <button class="next-btn" onclick="saveInspection()">
+            Save & Continue →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+    <div class="passport-header">
+
+        <div class="passport-icon">
+            🏢
+        </div>
+
+        <h1>Building Health Passport</h1>
+
+        <p>
+            Smart Building Health & Monitoring System
+        </p>
+
+    </div>
+
+    <div class="health-card">
+
+        <div class="health-title">
+            BUILDING HEALTH SCORE
+        </div>
+
+        <div class="health-score">
+
+            <span id="healthScore">85</span>
+
+            <small>/100</small>
+
+        </div>
+
+        <div class="status-badge" id="healthStatus">
+            GOOD CONDITION
+        </div>
+
+    </div>
+
+    <div class="passport-info">
+
+        <div class="info-card">
+            <span>Building ID</span>
+            <strong id="summaryBuildingID">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Building Name</span>
+            <strong id="summaryBuildingName">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Location</span>
+            <strong id="summaryLocation">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Building Type</span>
+            <strong id="summaryBuildingType">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Number of Floors</span>
+            <strong id="summaryFloors">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Plot Area</span>
+            <strong id="summaryPlotArea">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Built-up Area</span>
+            <strong id="summaryBuiltArea">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Construction Year</span>
+            <strong id="summaryConstructionYear">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Building Age</span>
+            <strong id="summaryBuildingAge">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Last Inspection</span>
+            <strong id="summaryInspectionDate">-</strong>
+        </div>
+
+        <div class="info-card">
+            <span>Structural Condition</span>
+            <strong id="summaryCondition">-</strong>
+        </div>
+
+    </div>
+
+    <div class="passport-photo-box">
+
+        <h3>📷 Building Inspection Photo</h3>
+
+        <img id="summaryPhoto"
+        class="summary-photo">
+
+    </div>
+
+    <div class="button-group">
+
+        <button class="back-btn" onclick="showPage(3)">
+            ← Back
+        </button>
+
+        <button class="next-btn" onclick="openCalculator()">
+            Complete ✓
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+    <div class="calculator-header">
+
+        <div class="calculator-icon">
+            🧮
+        </div>
+
+        <h1>Material Calculator</h1>
+
+        <p>
+            Enter structural dimensions for approximate material calculation
+        </p>
+
+    </div>
+
+
+    <!-- SLAB -->
+
+    <div class="material-section">
+
+        <h3>🟫 Slab Dimensions</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Length (ft)</label>
+                <input type="number" id="slabLength">
+            </div>
+
+            <div class="input-group">
+                <label>Width (ft)</label>
+                <input type="number" id="slabWidth">
+            </div>
+
+            <div class="input-group full-width">
+                <label>Thickness (inch)</label>
+                <input type="number" id="slabThickness">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BEAM -->
+
+    <div class="material-section">
+
+        <h3>🏗️ Beam Dimensions</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Total Length (ft)</label>
+                <input type="number" id="beamLength">
+            </div>
+
+            <div class="input-group">
+                <label>Width (inch)</label>
+                <input type="number" id="beamWidth">
+            </div>
+
+            <div class="input-group full-width">
+                <label>Depth (inch)</label>
+                <input type="number" id="beamDepth">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COLUMN -->
+
+    <div class="material-section">
+
+        <h3>🏢 Column Dimensions</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Number of Columns</label>
+                <input type="number" id="columnCount">
+            </div>
+
+            <div class="input-group">
+                <label>Height (ft)</label>
+                <input type="number" id="columnHeight">
+            </div>
+
+            <div class="input-group">
+                <label>Width (inch)</label>
+                <input type="number" id="columnWidth">
+            </div>
+
+            <div class="input-group">
+                <label>Depth (inch)</label>
+                <input type="number" id="columnDepth">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTING -->
+
+    <div class="material-section">
+
+        <h3>🧱 Footing Dimensions</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Number of Footings</label>
+                <input type="number" id="footingCount">
+            </div>
+
+            <div class="input-group">
+                <label>Length (ft)</label>
+                <input type="number" id="footingLength">
+            </div>
+
+            <div class="input-group">
+                <label>Width (ft)</label>
+                <input type="number" id="footingWidth">
+            </div>
+
+            <div class="input-group">
+                <label>Depth (ft)</label>
+                <input type="number" id="footingDepth">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MATERIAL RATES -->
+
+    <div class="rate-section">
+
+        <h3>💰 Material Cost Rates</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+
+                <label>🧱 Concrete Rate (₹ / m³)</label>
+
+                <input
+                type="number"
+                id="concreteRate"
+                value="6000">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>🏗️ Cement Rate (₹ / Bag)</label>
+
+                <input
+                type="number"
+                id="cementRate"
+                value="450">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>🏖️ Sand Rate (₹ / m³)</label>
+
+                <input
+                type="number"
+                id="sandRate"
+                value="1800">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>🪨 Aggregate Rate (₹ / m³)</label>
+
+                <input
+                type="number"
+                id="aggregateRate"
+                value="2200">
+
+            </div>
+
+            <div class="input-group full-width">
+
+                <label>🔩 Steel Rate (₹ / kg)</label>
+
+                <input
+                type="number"
+                id="steelRate"
+                value="65">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button class="calculate-btn"
+    onclick="calculateMaterials()">
+
+        🧮 Calculate Materials & Cost
+
+    </button>
+
+
+    <!-- RESULT -->
+
+    <div class="result-box" id="resultBox">
+
+        <h2>
+            📊 Estimated Material Requirement
+        </h2>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <div class="icon">🧱</div>
+                <p>Concrete</p>
+                <strong id="resultConcrete">0 m³</strong>
+            </div>
+
+            <div class="result-card">
+                <div class="icon">🏗️</div>
+                <p>Cement</p>
+                <strong id="resultCement">0 Bags</strong>
+            </div>
+
+            <div class="result-card">
+                <div class="icon">🏖️</div>
+                <p>Sand</p>
+                <strong id="resultSand">0 m³</strong>
+            </div>
+
+            <div class="result-card">
+                <div class="icon">🪨</div>
+                <p>Aggregate</p>
+                <strong id="resultAggregate">0 m³</strong>
+            </div>
+
+            <div class="result-card">
+                <div class="icon">🔩</div>
+                <p>Approx Steel</p>
+                <strong id="resultSteel">0 kg</strong>
+            </div>
+
+            <div class="result-card">
+                <div class="icon">📐</div>
+                <p>Total Volume</p>
+                <strong id="resultVolume">0 m³</strong>
+            </div>
+
+        </div>
+
+
+        <h2 class="cost-title">
+            💰 Estimated Material Cost
+        </h2>
+
+        <div class="cost-grid">
+
+            <div class="cost-card">
+                <p>🧱 Concrete Cost</p>
+                <strong id="costConcrete">₹ 0</strong>
+            </div>
+
+            <div class="cost-card">
+                <p>🏗️ Cement Cost</p>
+                <strong id="costCement">₹ 0</strong>
+            </div>
+
+            <div class="cost-card">
+                <p>🏖️ Sand Cost</p>
+                <strong id="costSand">₹ 0</strong>
+            </div>
+
+            <div class="cost-card">
+                <p>🪨 Aggregate Cost</p>
+                <strong id="costAggregate">₹ 0</strong>
+            </div>
+
+            <div class="cost-card">
+                <p>🔩 Steel Cost</p>
+                <strong id="costSteel">₹ 0</strong>
+            </div>
+
+            <div class="cost-card">
+                <p>📊 Total Materials</p>
+                <strong>5 Materials</strong>
+            </div>
+
+        </div>
+
+
+        <div class="total-cost-card">
+
+            <p>
+                💰 TOTAL ESTIMATED MATERIAL COST
+            </p>
+
+            <strong id="grandTotalCost">
+                ₹ 0
+            </strong>
+
+        </div>
+
+
+        <p class="note">
+
+            Note: These are approximate estimates for project/demo
+            purposes. Actual structural design, quantities and market
+            prices must be verified by a qualified civil/structural engineer.
+
+        </p>
+
+    </div>
+
+
+    <div class="button-group">
+
+        <button class="back-btn"
+        onclick="showPage(4)">
+
+            ← Back
+
+        </button>
+
+        <button class="next-btn"
+        onclick="saveMaterialData()">
+
+            Save Calculation ✓
+
+        </button>
+
+    </div>
+
+    <p class="footer-text">
+
+        Built Smart © 2026 | Material Calculator
+
+    </p>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* PAGE CONTROL */
+
+function showPage(pageNumber){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(function(page){
+
+        page.classList.remove("active");
+
+    });
+
+    document
+    .getElementById("page" + pageNumber)
+    .classList.add("active");
+
+    window.scrollTo(0,0);
+
+}
+
+
+/* PAGE 1 */
+
+function nextPage(){
+
+    let id =
+    document
+    .getElementById("buildingID")
+    .value
+    .trim();
+
+    let loc =
+    document
+    .getElementById("location")
+    .value
+    .trim();
+
+    if(id === "" || loc === ""){
+
+        alert(
+            "Please enter Building ID and Location"
+        );
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        "buildingID",
+        id
+    );
+
+    localStorage.setItem(
+        "location",
+        loc
+    );
+
+    document
+    .getElementById("detailLocation")
+    .value = loc;
+
+    showPage(2);
+
+}
+
+
+/* PAGE 2 */
+
+function saveDetails(){
+
+    let data = {
+
+        buildingName:
+        document
+        .getElementById("buildingName")
+        .value
+        .trim(),
+
+        location:
+        document
+        .getElementById("detailLocation")
+        .value
+        .trim(),
+
+        buildingType:
+        document
+        .getElementById("buildingType")
+        .value,
+
+        floors:
+        document
+        .getElementById("floors")
+        .value,
+
+        plotArea:
+        document
+        .getElementById("plotArea")
+        .value,
+
+        builtArea:
+        document
+        .getElementById("builtArea")
+        .value
+
+    };
+
+
+    if(
+        Object.values(data)
+        .some(function(value){
+
+            return value === "";
+
+        })
+    ){
+
+        alert(
+            "Please fill all building details!"
+        );
+
+        return;
+
+    }
+
+
+    Object.entries(data)
+    .forEach(function(item){
+
+        localStorage.setItem(
+            item[0],
+            item[1]
+        );
+
+    });
+
+    showPage(3);
+
+}
+
+
+/* PHOTO PREVIEW */
+
+function previewPhoto(event){
+
+    let file =
+    event.target.files[0];
+
+    let preview =
+    document.getElementById("photoPreview");
+
+    if(file){
+
+        preview.src =
+        URL.createObjectURL(file);
+
+        preview.style.display =
+        "block";
+
+    }
+
+}
+
+
+/* PAGE 3 */
+
+function saveInspection(){
+
+    let data = {
+
+        constructionYear:
+        document
+        .getElementById("constructionYear")
+        .value,
+
+        buildingAge:
+        document
+        .getElementById("buildingAge")
+        .value,
+
+        inspectionDate:
+        document
+        .getElementById("inspectionDate")
+        .value,
+
+        structuralCondition:
+        document
+        .getElementById("structuralCondition")
+        .value
+
+    };
+
+
+    if(
+        Object.values(data)
+        .some(function(value){
+
+            return value === "";
+
+        })
+    ){
+
+        alert(
+            "Please fill all inspection details!"
+        );
+
+        return;
+
+    }
+
+
+    Object.entries(data)
+    .forEach(function(item){
+
+        localStorage.setItem(
+            item[0],
+            item[1]
+        );
+
+    });
+
+
+    loadBuildingPassport();
+
+    showPage(4);
+
+}
+
+
+/* LOAD PASSPORT */
+
+function loadBuildingPassport(){
+
+    let fields = {
+
+        summaryBuildingID:
+        "buildingID",
+
+        summaryBuildingName:
+        "buildingName",
+
+        summaryLocation:
+        "location",
+
+        summaryBuildingType:
+        "buildingType",
+
+        summaryFloors:
+        "floors",
+
+        summaryConstructionYear:
+        "constructionYear",
+
+        summaryInspectionDate:
+        "inspectionDate",
+
+        summaryCondition:
+        "structuralCondition"
+
+    };
+
+
+    Object.entries(fields)
+    .forEach(function(item){
+
+        document
+        .getElementById(item[0])
+        .textContent =
+        localStorage.getItem(item[1])
+        || "-";
+
+    });
+
+
+    document
+    .getElementById("summaryPlotArea")
+    .textContent =
+    (localStorage.getItem("plotArea") || "-")
+    + " sq.ft";
+
+
+    document
+    .getElementById("summaryBuiltArea")
+    .textContent =
+    (localStorage.getItem("builtArea") || "-")
+    + " sq.ft";
+
+
+    document
+    .getElementById("summaryBuildingAge")
+    .textContent =
+    (localStorage.getItem("buildingAge") || "-")
+    + " Years";
+
+
+    let condition =
+    localStorage.getItem(
+        "structuralCondition"
+    ) || "-";
+
+
+    let score = 0;
+
+
+    if(condition === "Excellent"){
+        score = 95;
+    }
+
+    else if(condition === "Good"){
+        score = 85;
+    }
+
+    else if(condition === "Moderate"){
+        score = 65;
+    }
+
+    else if(condition === "Poor"){
+        score = 40;
+    }
+
+    else if(condition === "Critical"){
+        score = 20;
+    }
+
+
+    document
+    .getElementById("healthScore")
+    .textContent = score;
+
+
+    document
+    .getElementById("healthStatus")
+    .textContent =
+    condition.toUpperCase()
+    + " CONDITION";
+
+
+    let preview =
+    document.getElementById("photoPreview");
+
+    let summary =
+    document.getElementById("summaryPhoto");
+
+
+    if(
+        preview.src &&
+        preview.style.display !== "none"
+    ){
+
+        summary.src =
+        preview.src;
+
+        summary.style.display =
+        "block";
+
+    }
+
+}
+
+
+/* OPEN CALCULATOR */
+
+function openCalculator(){
+
+    showPage(5);
+
+}
+
+
+/* GET NUMBER */
+
+function getNumber(id){
+
+    return Number(
+        document
+        .getElementById(id)
+        .value
+    ) || 0;
+
+}
+
+
+/* FORMAT MONEY */
+
+function formatMoney(value){
+
+    return "₹ " +
+    value.toLocaleString(
+        "en-IN",
+        {
+            maximumFractionDigits:0
+        }
+    );
+
+}
+
+
+/* CALCULATE MATERIALS */
+
+function calculateMaterials(){
+
+    let slabLength =
+    getNumber("slabLength");
+
+    let slabWidth =
+    getNumber("slabWidth");
+
+    let slabThickness =
+    getNumber("slabThickness");
+
+
+    let beamLength =
+    getNumber("beamLength");
+
+    let beamWidth =
+    getNumber("beamWidth");
+
+    let beamDepth =
+    getNumber("beamDepth");
+
+
+    let columnCount =
+    getNumber("columnCount");
+
+    let columnHeight =
+    getNumber("columnHeight");
+
+    let columnWidth =
+    getNumber("columnWidth");
+
+    let columnDepth =
+    getNumber("columnDepth");
+
+
+    let footingCount =
+    getNumber("footingCount");
+
+    let footingLength =
+    getNumber("footingLength");
+
+    let footingWidth =
+    getNumber("footingWidth");
+
+    let footingDepth =
+    getNumber("footingDepth");
+
+
+    /* VOLUME IN CUBIC FEET */
+
+    let slabVolume =
+
+    slabLength *
+    slabWidth *
+    (slabThickness / 12);
+
+
+    let beamVolume =
+
+    beamLength *
+    (beamWidth / 12) *
+    (beamDepth / 12);
+
+
+    let columnVolume =
+
+    columnCount *
+    columnHeight *
+    (columnWidth / 12) *
+    (columnDepth / 12);
+
+
+    let footingVolume =
+
+    footingCount *
+    footingLength *
+    footingWidth *
+    footingDepth;
+
+
+    let totalVolumeCft =
+
+    slabVolume +
+    beamVolume +
+    columnVolume +
+    footingVolume;
+
+
+    let concrete =
+
+    totalVolumeCft / 35.3147;
+
+
+    if(concrete <= 0){
+
+        alert(
+            "Please enter at least one valid structural dimension."
+        );
+
+        return;
+
+    }
+
+
+    /* MATERIAL QUANTITIES */
+
+    let cement =
+
+    Math.ceil(
+        concrete * 8
+    );
+
+
+    let sand =
+
+    concrete * 0.44;
+
+
+    let aggregate =
+
+    concrete * 0.88;
+
+
+    let steel =
+
+    concrete * 80;
+
+
+    /* MATERIAL RATES */
+
+    let concreteRate =
+    getNumber("concreteRate");
+
+    let cementRate =
+    getNumber("cementRate");
+
+    let sandRate =
+    getNumber("sandRate");
+
+    let aggregateRate =
+    getNumber("aggregateRate");
+
+    let steelRate =
+    getNumber("steelRate");
+
+
+    /* MATERIAL COST */
+
+    let concreteCost =
+
+    concrete *
+    concreteRate;
+
+
+    let cementCost =
+
+    cement *
+    cementRate;
+
+
+    let sandCost =
+
+    sand *
+    sandRate;
+
+
+    let aggregateCost =
+
+    aggregate *
+    aggregateRate;
+
+
+    let steelCost =
+
+    steel *
+    steelRate;
+
+
+    let totalCost =
+
+    concreteCost +
+    cementCost +
+    sandCost +
+    aggregateCost +
+    steelCost;
+
+
+    /* SHOW MATERIAL RESULT */
+
+    document
+    .getElementById("resultConcrete")
+    .textContent =
+    concrete.toFixed(2)
+    + " m³";
+
+
+    document
+    .getElementById("resultCement")
+    .textContent =
+    cement
+    + " Bags";
+
+
+    document
+    .getElementById("resultSand")
+    .textContent =
+    sand.toFixed(2)
+    + " m³";
+
+
+    document
+    .getElementById("resultAggregate")
+    .textContent =
+    aggregate.toFixed(2)
+    + " m³";
+
+
+    document
+    .getElementById("resultSteel")
+    .textContent =
+    steel.toFixed(0)
+    + " kg";
+
+
+    document
+    .getElementById("resultVolume")
+    .textContent =
+    concrete.toFixed(2)
+    + " m³";
+
+
+    /* SHOW COST */
+
+    document
+    .getElementById("costConcrete")
+    .textContent =
+    formatMoney(concreteCost);
+
+
+    document
+    .getElementById("costCement")
+    .textContent =
+    formatMoney(cementCost);
+
+
+    document
+    .getElementById("costSand")
+    .textContent =
+    formatMoney(sandCost);
+
+
+    document
+    .getElementById("costAggregate")
+    .textContent =
+    formatMoney(aggregateCost);
+
+
+    document
+    .getElementById("costSteel")
+    .textContent =
+    formatMoney(steelCost);
+
+
+    document
+    .getElementById("grandTotalCost")
+    .textContent =
+    formatMoney(totalCost);
+
+
+    /* SAVE INPUT DATA */
+
+    let inputs = [
+
+        "slabLength",
+        "slabWidth",
+        "slabThickness",
+
+        "beamLength",
+        "beamWidth",
+        "beamDepth",
+
+        "columnCount",
+        "columnHeight",
+        "columnWidth",
+        "columnDepth",
+
+        "footingCount",
+        "footingLength",
+        "footingWidth",
+        "footingDepth",
+
+        "concreteRate",
+        "cementRate",
+        "sandRate",
+        "aggregateRate",
+        "steelRate"
+
+    ];
+
+
+    inputs.forEach(function(id){
+
+        localStorage.setItem(
+
+            id,
+
+            document
+            .getElementById(id)
+            .value
+
+        );
+
+    });
+
+
+    /* SAVE CALCULATED DATA */
+
+    let calculatedData = {
+
+        totalConcrete:
+        concrete.toFixed(2),
+
+        totalCement:
+        cement,
+
+        totalSand:
+        sand.toFixed(2),
+
+        totalAggregate:
+        aggregate.toFixed(2),
+
+        totalSteel:
+        steel.toFixed(0),
+
+        totalVolume:
+        concrete.toFixed(2),
+
+        concreteCost:
+        concreteCost.toFixed(0),
+
+        cementCost:
+        cementCost.toFixed(0),
+
+        sandCost:
+        sandCost.toFixed(0),
+
+        aggregateCost:
+        aggregateCost.toFixed(0),
+
+        steelCost:
+        steelCost.toFixed(0),
+
+        grandTotalCost:
+        totalCost.toFixed(0)
+
+    };
+
+
+    Object.entries(calculatedData)
+    .forEach(function(item){
+
+        localStorage.setItem(
+            item[0],
+            item[1]
+        );
+
+    });
+
+
+    document
+    .getElementById("resultBox")
+    .style.display =
+    "block";
+
+
+    document
+    .getElementById("resultBox")
+    .scrollIntoView({
+
+        behavior:"smooth",
+        block:"start"
+
+    });
+
+}
+
+
+/* SAVE CALCULATION */
+
+function saveMaterialData(){
+
+    let resultBox =
+    document.getElementById("resultBox");
+
+
+    if(
+        resultBox.style.display !== "block"
+    ){
+
+        alert(
+            "Please calculate materials first!"
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Material Calculation and Cost Saved Successfully! ✓"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
